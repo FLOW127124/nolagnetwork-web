@@ -4,334 +4,243 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NoLag Network · Scripts y Hosting para FiveM</title>
-<meta name="description" content="Scripts para FiveM a 0.00 ms y servidores dedicados en Nueva York con proxy anti-DDoS. NoLag Network.">
-<meta property="og:title" content="NoLag Network · Tu servidor, cero lag">
-<meta property="og:description" content="Scripts para FiveM a 0.00 ms y servidores dedicados con anti-DDoS.">
+<meta name="description" content="Scripts premium para FiveM a 0.00 ms y servidores dedicados con anti-DDoS. Elige tu servicio en NoLag Network.">
+<meta property="og:title" content="NoLag Network · Elige tu servicio">
+<meta property="og:description" content="Scripts premium para FiveM y servidores dedicados con anti-DDoS.">
 <meta property="og:image" content="https://nolagnetwork.net/assets/anuncios-portada.webp">
 <meta name="theme-color" content="#08090b">
 <link rel="icon" href="assets/logo-mark.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800;1,900&family=Outfit:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#08090b; --surface:#121418; --ink:#ededef; --muted:#a3a5ab;
-  --accent:#e3132b; --accent-press:#b80e22;
-  --field-red:#c40f26; --field-blue:#0b2a66; --paper:#ededef;
+  --bg:#060709; --ink:#f1f1f3; --muted:#a6a8b0;
+  --red:#ff3b50; --red2:#e3132b; --blue:#168bff; --blue2:#0a5bd6; --green:#22c55e;
   --display:"Barlow Condensed","Arial Narrow",sans-serif;
-  --text:"Outfit",ui-sans-serif,system-ui,sans-serif;
-  /* five sizes */
-  --s1:15px; --s2:18px; --s3:clamp(22px,2.2vw,32px);
-  --s4:clamp(48px,6.2vw,120px); --s5:clamp(96px,16vw,280px);
-  --m:clamp(16px,2.2vw,32px); --r:4px;
-  --ease:cubic-bezier(.2,.7,.2,1);
+  --sans:"Outfit",system-ui,sans-serif;
+  --mono:"Geist Mono",ui-monospace,monospace;
+  --bar:64px; --foot:52px; --slant:3.2vw;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:400 var(--s2)/1.55 var(--text);overflow-x:clip}
-img{display:block;max-width:100%}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-::selection{background:var(--accent);color:#fff}
-.d{font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:.92}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
-/* controls */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:0 22px;border-radius:var(--r);background:var(--accent);color:#fff;font:600 var(--s1) var(--text);text-decoration:none;transition:background .2s,transform .2s var(--ease)}
-.btn:hover{background:var(--accent-press);transform:translateY(-2px)}
-.btn:active{transform:translateY(0) scale(.97)}
-.link{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;transition:text-underline-offset .2s}
-.link:hover{text-underline-offset:9px}
+/* ---------- top bar ---------- */
+.top{position:relative;z-index:5;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(16px,2.4vw,36px);background:linear-gradient(#0c0d11,#08090b);border-bottom:1px solid #1b1d23}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--red) 30%,var(--blue) 70%,transparent);opacity:.7}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:40px;filter:drop-shadow(0 0 10px rgba(255,59,80,.55))}
+.brand b{font:900 italic 26px/1 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.brand b span{color:var(--red)}
+.select{font:500 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.select i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);margin-right:9px;vertical-align:middle;animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.35}}
+.btn{display:inline-flex;align-items:center;gap:9px;height:42px;padding:0 20px;border-radius:9px;font:700 15px var(--sans);color:#fff;background:linear-gradient(var(--red),var(--red2));box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 8px 26px -8px rgba(255,59,80,.8);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.15) inset,0 12px 32px -6px rgba(255,59,80,1)}
+.btn svg{width:18px;height:18px}
 
-/* nav */
-.bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--m);background:var(--bg)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 italic var(--s3)/1 var(--display);text-transform:uppercase}
-.brand img{width:36px;height:36px}
-.nav{display:flex;align-items:center;gap:28px;font-size:var(--s1)}
-.nav a{text-decoration:none;transition:color .2s}
-.nav a:hover{color:var(--accent)}
-.nav .soon{color:var(--muted)}
-.nav .btn{min-height:40px}
+/* ---------- launcher ---------- */
+.launcher{position:relative;height:calc(100svh - var(--bar) - var(--foot));min-height:520px;display:flex;padding:14px clamp(10px,1.4vw,22px);isolation:isolate}
+.tile{--c:var(--red);--c2:var(--red2);position:relative;flex:1;min-width:0;container-type:inline-size;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;margin-left:calc(var(--slant) * -1 + 10px);
+  clip-path:polygon(var(--slant) 0,100% 0,calc(100% - var(--slant)) 100%,0 100%);
+  transition:flex-grow .55s cubic-bezier(.2,.8,.2,1),filter .4s;opacity:0;transform:translateY(40px);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
+.tile:first-child{margin-left:0;clip-path:polygon(0 0,100% 0,calc(100% - var(--slant)) 100%,0 100%)}
+.tile:last-child{clip-path:polygon(var(--slant) 0,100% 0,100% 100%,0 100%)}
+.tile:nth-child(2){animation-delay:.12s;--c:var(--blue);--c2:var(--blue2)}
+.tile:nth-child(3){animation-delay:.24s;--c:var(--green);--c2:#15803d}
+@keyframes rise{to{opacity:1;transform:none}}
+.launcher:hover .tile,.launcher:focus-within .tile{filter:brightness(.55) saturate(.7)}
+.launcher .tile:hover,.launcher .tile:focus-visible{flex-grow:1.75;filter:none}
 
-/* hero: sentence split by a frame */
-.hero{height:230svh;position:relative}
-.stage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:1.4vw;padding:0 var(--m)}
-.stage h1{display:contents}
-.half{font-size:var(--s4);white-space:nowrap}
-.half.r{text-align:right}
-.reel-win{--fw:30vw;--fh:calc(var(--fw)*9/16);--gap:24px;--peek:60px;width:var(--fw);height:calc(var(--fh) + 2*(var(--gap) + var(--peek)));overflow:hidden}
-.reel{display:grid;gap:var(--gap);transform:translateY(calc(var(--gap) + var(--peek) - var(--i,0)*(var(--fh) + var(--gap))));will-change:transform}
-.reel img{width:var(--fw);height:var(--fh);object-fit:cover;border-radius:var(--r)}
-.foot{position:absolute;left:var(--m);bottom:32px;max-width:34rem}
-.foot p{font-size:var(--s2)}
-.ping{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-top:14px;font-size:var(--s1);color:var(--muted)}
-.ping b{color:var(--ink);font-size:var(--s3);font-weight:600;font-variant-numeric:tabular-nums}
-.ping button{background:none;border:0;color:var(--ink);font:600 var(--s1) var(--text);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:6px 0}
-.ping button:hover{color:var(--accent)}
-.ping button:disabled{opacity:.5;cursor:wait}
+.bg{position:absolute;inset:0;z-index:-2;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.tile:hover .bg,.tile:focus-visible .bg{transform:scale(1.06)}
+.bg img{width:100%;height:100%;object-fit:cover;object-position:30% 20%;filter:brightness(.5) blur(1.5px) saturate(1.1)}
+.shade{position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(180deg,rgba(6,7,9,.3) 0%,rgba(6,7,9,.1) 25%,rgba(6,7,9,.88) 55%,#060709 92%),
+  linear-gradient(120deg,color-mix(in srgb,var(--c) 30%,transparent),transparent 55%)}
+.tile::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 35%,transparent),inset 0 -120px 120px -80px color-mix(in srgb,var(--c) 45%,transparent);transition:box-shadow .4s}
+.tile:hover::after,.tile:focus-visible::after{box-shadow:inset 0 0 0 2px var(--c),inset 0 -200px 160px -90px color-mix(in srgb,var(--c) 70%,transparent)}
+.edge{position:absolute;top:0;left:var(--slant);right:0;height:3px;background:linear-gradient(90deg,var(--c),transparent);box-shadow:0 0 18px var(--c)}
 
-/* showcase: one frame, three distances */
-.show{height:300svh;position:relative;margin-top:12vh}
-.show-stage{position:sticky;top:0;height:100svh;display:grid;place-items:center;padding:72px var(--m) 24px}
-.show-in{position:relative;display:grid;justify-items:center}
-.show h2{display:contents}
-.show h2 span{display:block;font-size:var(--s4);text-align:center;order:1}
-.show .frame{order:2;margin-top:12px}
-.show h2 .b{order:3}
-.cap{order:4}
-.show .b{position:relative;z-index:2;margin-top:12px;transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.frame{width:min(30vw,52svh);aspect-ratio:4/5;overflow:hidden}
-.frame img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease);transform-origin:50% 55%}
-.show[data-stage="1"] .frame img{transform:scale(1.8);transform-origin:50% 58%}
-.show[data-stage="2"] .frame img{transform:scale(2.3);transform-origin:50% 88%}
-.cap{position:absolute;left:calc(50% + min(15vw,26svh) + 32px);top:22%;width:28ch;font-size:var(--s2);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.cap p+p{margin-top:12px}
-.cap strong{font-size:var(--s3);display:block;line-height:1.1;margin-bottom:6px}
-.js .show:not([data-stage="1"]):not([data-stage="2"]) .b,
-.js .show:not([data-stage="2"]) .cap{opacity:0;transform:translateY(24px)}
+.body{padding:0 calc(var(--slant) + 22px) 34px calc(var(--slant) + 26px)}
+.tile:first-child .body{padding-left:30px}
+.tag{display:inline-flex;align-items:center;gap:8px;font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--c);padding:6px 11px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:999px;background:color-mix(in srgb,var(--c) 12%,rgba(0,0,0,.4))}
+.tile h2{font:900 italic clamp(44px,15.5cqi,120px)/.86 var(--display);text-transform:uppercase;margin:16px 0 14px;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.tile h2 span{display:block;color:var(--c);text-shadow:0 0 28px color-mix(in srgb,var(--c) 70%,transparent)}
+.desc{max-width:34ch;font-size:16px;line-height:1.5;color:#d8d9de}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1),opacity .4s;opacity:0}
+.more>div{overflow:hidden}
+.tile:hover .more,.tile:focus-visible .more{grid-template-rows:1fr;opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{font:700 14px var(--display);letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;flex-wrap:wrap}
+.price{font:800 italic 30px/1 var(--display);text-transform:uppercase}
+.price small{display:block;font:500 12px var(--sans);font-style:normal;text-transform:none;color:var(--muted);margin-bottom:4px}
+.go{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 22px;border-radius:10px;font:800 italic 20px var(--display);letter-spacing:.04em;text-transform:uppercase;color:#fff;background:linear-gradient(var(--c),var(--c2));box-shadow:0 10px 30px -10px var(--c);transition:box-shadow .25s}
+.go i{font-style:normal;transition:transform .25s}
+.tile:hover .go{box-shadow:0 12px 40px -6px var(--c)}
+.tile:hover .go i{transform:translateX(5px)}
 
-/* features: statements on colour fields */
-.field{position:relative;min-height:78svh;padding:var(--m)}
-.field h2{position:absolute;bottom:28px;left:28px;font-size:var(--s4);max-width:9em}
-.field .txt{margin-left:58%;max-width:32ch;padding-top:clamp(24px,5vw,72px)}
-.field .txt p+p{margin-top:14px}
-.field.mirror h2{left:auto;right:28px;text-align:right}
-.field.mirror .txt{margin-left:8%}
-.f-red{background:var(--field-red);color:#fff}
-.f-blue{background:var(--field-blue);color:#fff}
-.f-dark{background:var(--surface)}
-.field ul{list-style:none;margin-top:14px}
-.field li{padding-left:1.1em;position:relative}
-.field li::before{content:"·";position:absolute;left:.2em;font-weight:600}
+/* hosting bg: moving grid floor + server racks */
+.t-host .bg{background:radial-gradient(70% 60% at 50% 30%,#0e2a5c,#060a14 70%);overflow:hidden}
+.floor{position:absolute;left:-50%;right:-50%;bottom:-10%;height:70%;transform:perspective(420px) rotateX(62deg);transform-origin:bottom;background:
+  linear-gradient(rgba(22,139,255,.55) 2px,transparent 2px) 0 0/100% 44px,
+  linear-gradient(90deg,rgba(22,139,255,.45) 2px,transparent 2px) 0 0/44px 100%;
+  -webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%);animation:floor 1.6s linear infinite}
+@keyframes floor{to{background-position:0 44px,0 0}}
+.racks{position:absolute;top:12%;left:50%;transform:translateX(-50%);display:flex;gap:14px;align-items:flex-start}
+.rack{width:62px;padding:8px 7px;border-radius:6px;background:linear-gradient(#101a2e,#0a1120);border:1px solid #1d3b6e;box-shadow:0 0 40px -10px rgba(22,139,255,.6);display:grid;gap:6px}
+.rack i{display:block;height:9px;border-radius:2px;background:#0d1a33;position:relative}
+.rack i::before,.rack i::after{content:"";position:absolute;top:3px;width:3px;height:3px;border-radius:50%;background:var(--blue);box-shadow:0 0 6px var(--blue);animation:led 1.3s infinite steps(2)}
+.rack i::before{right:6px}.rack i::after{right:12px;background:var(--green);box-shadow:0 0 6px var(--green);animation-duration:.9s}
+.rack i:nth-child(3n)::before{animation-delay:.4s}.rack i:nth-child(2n)::after{animation-delay:.7s}
+@keyframes led{50%{opacity:.15}}
+.rack:nth-child(2){transform:translateY(-14px) scale(1.12)}
 
-/* how it works: one verb at a time */
-.verbs{background:#000}
-.panel{position:relative;height:100svh;overflow:clip}
-.panel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.2) saturate(.8) blur(3px);animation:drift 22s ease-in-out infinite alternate}
-@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.12) translateX(-1.5%)}}
-.panel .track{position:relative;height:100%;padding-top:30svh}
-.panel h3{position:sticky;top:50%;transform:translateY(-50%);text-align:center;font-size:var(--s5);color:#fff}
-.panel p{position:absolute;left:var(--m);bottom:var(--m);max-width:34ch;padding:16px 18px;background:rgba(8,9,11,.78);border-radius:var(--r);color:#fff}
+/* anticheat bg: radar */
+.t-ac .bg{background:radial-gradient(60% 50% at 50% 35%,#0b2a1a,#050806 72%)}
+.radar{position:absolute;top:30%;left:50%;width:min(56vh,86%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;
+  background:repeating-radial-gradient(circle,rgba(34,197,94,.22) 0 1px,transparent 1px 13%),
+             linear-gradient(rgba(34,197,94,.18) 1px,transparent 1px) center/100% 50%,
+             linear-gradient(90deg,rgba(34,197,94,.18) 1px,transparent 1px) center/50% 100%;
+  box-shadow:0 0 0 1px rgba(34,197,94,.3),0 0 80px -20px rgba(34,197,94,.5)}
+.radar::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(34,197,94,.55),transparent 22%);animation:sweep 3.2s linear infinite}
+@keyframes sweep{to{transform:rotate(1turn)}}
+.shield{position:absolute;top:30%;left:50%;width:84px;height:84px;transform:translate(-50%,-50%);color:var(--green);filter:drop-shadow(0 0 16px rgba(34,197,94,.8))}
+.t-ac .go{background:transparent;border:1px solid color-mix(in srgb,var(--green) 55%,transparent);box-shadow:none}
+.t-ac .tag i{width:7px;height:7px;border-radius:50%;background:var(--green);animation:blink 1.4s infinite}
 
-/* cta: inverted */
-.cta{position:relative;min-height:92svh;background:var(--paper);color:var(--bg);padding:clamp(72px,12vh,140px) var(--m) 40px;display:flex;flex-direction:column;justify-content:space-between;gap:48px}
-.cta h2{font-size:var(--s4)}
-.cta .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
-.cta .row p{font-size:var(--s3);line-height:1.3;max-width:30rem}
-.cta .btn{min-height:56px;padding:0 30px;font-size:var(--s2)}
+/* ---------- status bar ---------- */
+.foot{height:var(--foot);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(16px,2.4vw,36px);border-top:1px solid #16181d;background:#08090b;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.foot .l,.foot .r{display:flex;align-items:center;gap:22px}
+.ping b{color:var(--ink);font-weight:500}
+.ping .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#555;margin-right:8px;vertical-align:middle;transition:background .3s,box-shadow .3s}
+.ping button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:3px;margin-left:10px}
+.ping button:hover{color:var(--red)}
+.ping button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.foot a:hover{color:var(--ink)}
 
-/* footer: contact as the headline */
-footer{min-height:92svh;background:var(--accent);color:#fff;padding:40px var(--m) 28px;display:flex;flex-direction:column;justify-content:space-between;gap:48px;font-size:var(--s1)}
-.ftop{display:flex;justify-content:space-between;gap:24px}
-.ftop .notes{display:flex;gap:32px;align-items:center;flex-wrap:wrap}
-.ftop img{width:32px;height:32px}
-.contact{display:block;font-size:clamp(44px,8.4vw,150px);text-decoration:none;line-height:.9;transition:transform .3s var(--ease)}
-.contact:hover{transform:translateX(12px)}
-.meta{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;font-size:var(--s1)}
-.meta nav{display:flex;gap:18px}
-.meta span:last-child{text-align:right}
-footer a{text-underline-offset:4px}
-
-/* entrances */
-.js [data-rise]{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--n,0)*75ms)}
-.js [data-rise].in{opacity:1;transform:none}
-
-@media (max-width:1000px){
-  .nav .hide{display:none}
-  .nav{gap:18px}
-  .hero{height:200svh}
-  .stage{grid-template-columns:1fr;align-content:center;row-gap:10px;padding-top:56px}
-  .half{font-size:13vw}
-  .reel-win{--fw:calc(100vw - 2*var(--m));--fh:calc(var(--fw)*3/4);--peek:28px;--gap:16px}
-  .foot{position:static}
-  .frame{width:70vw}
-  .show h2 span{font-size:13vw}
-  .cap{position:static;width:auto;max-width:34ch;margin-top:16px;text-align:center}
-  .field{min-height:64svh}
-  .field .txt,.field.mirror .txt{margin-left:0;max-width:none;width:86%;padding-top:8px}
-  .field h2,.field.mirror h2{font-size:11vw;max-width:none;left:var(--m);right:auto;text-align:left;bottom:var(--m)}
-  .field.mirror .txt{margin-left:0;text-align:left}
-  .panel h3{font-size:24vw}
-  .panel p{right:var(--m);max-width:none}
-  .cta{min-height:80svh}
-  .cta h2{font-size:15vw}
-  .cta .row{flex-direction:column;align-items:stretch}
-  .cta .row p{font-size:var(--s2)}
-  .contact{font-size:11vw}
-  .ftop .notes{flex-direction:column;align-items:flex-start;gap:8px}
-  .meta{grid-template-columns:1fr}
-  .meta span:last-child{text-align:left}
+/* ---------- phone / tablet ---------- */
+@media (max-width:900px){
+  :root{--slant:0px}
+  .select{display:none}
+  .launcher{height:auto;flex-direction:column;gap:12px;padding:12px}
+  .tile,.tile:first-child,.tile:last-child{margin:0;clip-path:none;border-radius:14px;min-height:min(78svh,560px);flex:none}
+  .launcher:hover .tile,.launcher:focus-within .tile{filter:none}
+  .more{grid-template-rows:1fr;opacity:1}
+  .body,.tile:first-child .body{padding:0 20px 24px}
+  .tile h2{font-size:clamp(52px,14cqi,84px)}
+  .edge{left:0}
+  .foot{height:auto;flex-direction:column;align-items:flex-start;gap:10px;padding:16px}
+  .foot .l,.foot .r{flex-wrap:wrap;gap:12px 18px}
 }
-@media (max-width:560px){ .nav .soon{display:none} .brand span{display:none} }
+@media (max-width:480px){ .brand b{font-size:21px} .btn{padding:0 14px} }
 @media (prefers-reduced-motion:reduce){
-  *{scroll-behavior:auto!important}
-  .panel>img{animation:none}
-  .js [data-rise]{opacity:1;transform:none;transition:none}
-  .frame img,.reel{transition:none}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 </style>
-<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
-<header class="bar">
-  <a class="brand" href="#top" aria-label="NoLag Network, inicio"><img src="assets/logo-mark.webp" width="36" height="36" alt=""><span>NoLag Network</span></a>
-  <nav class="nav" aria-label="Principal">
-    <a class="hide" href="https://store.nolagnetwork.net/">Scripts</a>
-    <a class="hide" href="https://hosting.nolagnetwork.net/">Hosting</a>
-    <span class="soon" aria-disabled="true">Anti-Cheat (pronto)</span>
-    <a class="btn" href="https://discord.gg/bMQyKNQhde" target="_blank" rel="noopener">Discord</a>
-  </nav>
+<header class="top">
+  <a class="brand" href="/" aria-label="NoLag Network, inicio"><img src="assets/logo-mark.webp" width="40" height="40" alt=""><b>NoLag <span>Network</span></b></a>
+  <p class="select"><i></i>Selecciona un servicio</p>
+  <a class="btn" href="https://discord.gg/bMQyKNQhde" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.9-9.7-3.6-13.7ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
+    Discord</a>
 </header>
 
-<main id="top">
-  <section class="hero" aria-label="Inicio">
-    <div class="stage">
-      <h1><span class="half d">Tu servidor,</span>
-        <span class="reel-win" aria-hidden="true">
-          <span class="reel" id="reel">
-            <img src="assets/anuncios-panel.webp" width="1600" height="900" alt="">
-            <img src="assets/anuncios-2.webp" width="1600" height="900" alt="">
-            <img src="assets/anuncios-3.webp" width="1600" height="900" alt="">
-            <img src="assets/anuncios-portada.webp" width="1254" height="1254" alt="">
-          </span>
-        </span>
-        <span class="half r d">cero lag.</span></h1>
-      <div class="foot">
-        <p>Scripts para FiveM a 0.00&nbsp;ms y servidores dedicados con anti-DDoS. Todo desde la misma red.</p>
-        <p class="ping" aria-live="polite">Tu ping a nuestra red ahora: <b id="ms">— ms</b> <button type="button" id="again">Medir otra vez</button></p>
+<main class="launcher" aria-label="Servicios de NoLag Network">
+
+  <a class="tile t-scripts" href="https://store.nolagnetwork.net/">
+    <div class="bg"><img src="assets/anuncios-panel.webp" width="1600" height="900" alt=""></div>
+    <div class="shade"></div><div class="edge"></div>
+    <div class="body">
+      <span class="tag">Tienda oficial</span>
+      <h2>Scripts <span>Premium</span></h2>
+      <p class="desc">Recursos para FiveM optimizados a 0.00 ms, con entrega instantánea en tu cuenta de Cfx.re.</p>
+      <div class="more"><div>
+        <div class="chips"><span>ESX</span><span>QBCore</span><span>QBox</span><span>Standalone</span></div>
+      </div></div>
+      <div class="row">
+        <p class="price"><small>Scripts desde</small>$20</p>
+        <span class="go">Entrar a la tienda <i>→</i></span>
       </div>
     </div>
-  </section>
+  </a>
 
-  <section class="show" id="scripts" data-stage="0" aria-labelledby="show-h">
-    <div class="show-stage">
-      <div class="show-in">
-        <h2 id="show-h" class="d"><span class="a">Anuncios que</span> <span class="b">sí se leen.</span></h2>
-          <div class="frame"><img src="assets/anuncios-portada.webp" width="1254" height="1254" loading="lazy" alt="Portada de NL AnunciosV2: panel de perfiles de anuncio con vista previa en vivo, compatible con QBCore, QBX y ESX"></div>
-        <div class="cap">
-          <p><strong>NL AnunciosV2 · $20</strong>Pago único. Un perfil por trabajo, negocio o facción, con su color, logo y banner. Pulsa E y el GPS marca el lugar.</p>
-          <p>Todo se edita dentro del juego y se aplica al momento, sin reiniciar el recurso.</p>
-          <p><a class="link" href="https://store.nolagnetwork.net/package/7634436">Ver en la tienda</a></p>
-        </div>
+  <a class="tile t-host" href="https://hosting.nolagnetwork.net/">
+    <div class="bg" aria-hidden="true">
+      <div class="floor"></div>
+      <div class="racks">
+        <div class="rack"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="rack"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="rack"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
     </div>
-  </section>
-
-  <section aria-label="Servicios">
-    <div class="field f-red">
-      <div class="txt">
-        <p data-rise>Recursos para ESX, QBCore, QBox y standalone. Protegidos con Cfx.re Escrow y entregados al instante en tu cuenta de Cfx.re.</p>
-        <p data-rise style="--n:1">Pago único con Tebex: tarjeta, Apple Pay o Google Pay. Soporte de instalación en Discord.</p>
-        <p data-rise style="--n:2"><a class="link" href="https://store.nolagnetwork.net/">Ver la tienda</a></p>
+    <div class="shade"></div><div class="edge"></div>
+    <div class="body">
+      <span class="tag">Hosting FiveM</span>
+      <h2>Servidores <span>Dedicados</span></h2>
+      <p class="desc">Máquinas en Nueva York con proxy anti-DDoS L4/L7, IP oculta y CDN de recursos ya configurados.</p>
+      <div class="more"><div>
+        <div class="chips"><span>1 Gbps</span><span>NVMe</span><span>Root</span><span>Anti-DDoS</span></div>
+      </div></div>
+      <div class="row">
+        <p class="price"><small>Planes desde</small>$89/mes</p>
+        <span class="go">Ver planes <i>→</i></span>
       </div>
-      <h2 class="d" data-rise style="--n:1">Scripts a 0.00&nbsp;ms</h2>
     </div>
+  </a>
 
-    <div class="field f-blue mirror" id="hosting">
-      <div class="txt">
-        <p data-rise>Dedicados en Nueva York con proxy anti-DDoS L4/L7, IP oculta y CDN de recursos ya configurados para FiveM.</p>
-        <ul data-rise style="--n:1">
-          <li>Puerto de 1&nbsp;Gbps por servidor</li>
-          <li>Hardware sin compartir, acceso root</li>
-          <li>server.cfg del proxy entregado y probado</li>
-          <li>Desde $89 al mes, con PayPal o tarjeta</li>
-        </ul>
-        <p data-rise style="--n:2"><a class="link" href="https://hosting.nolagnetwork.net/">Ver los cinco planes</a></p>
+  <a class="tile t-ac" href="https://discord.gg/bMQyKNQhde" target="_blank" rel="noopener" aria-label="Anti-Cheat, próximamente. Avísame en Discord">
+    <div class="bg" aria-hidden="true">
+      <div class="radar"></div>
+      <svg class="shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9a2 2 0 0 1 4 0v2"/></svg>
+    </div>
+    <div class="shade"></div><div class="edge"></div>
+    <div class="body">
+      <span class="tag"><i></i>Próximamente</span>
+      <h2>Anti <span>Cheat</span></h2>
+      <p class="desc">Protección en tiempo real contra cheaters para tu servidor. Todavía en desarrollo.</p>
+      <div class="row">
+        <p class="price"><small>Estado</small>En desarrollo</p>
+        <span class="go">Avísame en Discord <i>→</i></span>
       </div>
-      <h2 class="d" data-rise style="--n:1">Dedicados en Nueva York</h2>
     </div>
+  </a>
 
-    <div class="field f-dark" id="anticheat">
-      <div class="txt">
-        <p data-rise>Estamos terminando nuestro anti-cheat para FiveM. Todavía no está a la venta.</p>
-        <p data-rise style="--n:1">Entra al Discord y entérate primero cuando salga.</p>
-        <p data-rise style="--n:2"><a class="link" href="https://discord.gg/bMQyKNQhde" target="_blank" rel="noopener">Avisarme en Discord</a></p>
-      </div>
-      <h2 class="d" data-rise style="--n:1">Anti-Cheat, muy pronto</h2>
-    </div>
-  </section>
-
-  <section class="verbs" aria-labelledby="how-h">
-    <h2 id="how-h" class="sr">Cómo funciona</h2>
-    <div class="panel">
-      <img src="assets/anuncios-panel.webp" width="1600" height="900" loading="lazy" alt="">
-      <div class="track"><h3 class="d">Elige.</h3></div>
-      <p>Un script en la tienda o una máquina en el hosting. Pagas con Tebex, PayPal o tarjeta.</p>
-    </div>
-    <div class="panel">
-      <img src="assets/anuncios-2.webp" width="1600" height="900" loading="lazy" alt="">
-      <div class="track"><h3 class="d">Instala.</h3></div>
-      <p>El script llega al instante a tu cuenta de Cfx.re. El dedicado se entrega en minutos, con el proxy ya configurado.</p>
-    </div>
-    <div class="panel">
-      <img src="assets/anuncios-3.webp" width="1600" height="900" loading="lazy" alt="">
-      <div class="track"><h3 class="d">Juega.</h3></div>
-      <p>Tus jugadores entran sin tirones. Si algo falla, nos escribes en Discord.</p>
-    </div>
-  </section>
-
-  <section class="cta" aria-labelledby="cta-h">
-    <h2 id="cta-h" class="d" data-rise>Menos lag,<br>más servidor.</h2>
-    <div class="row">
-      <p data-rise style="--n:1">Únete a la comunidad NoLag: soporte, novedades y el lanzamiento del Anti-Cheat.</p>
-      <a class="btn" data-rise style="--n:2" href="https://discord.gg/bMQyKNQhde" target="_blank" rel="noopener">Unirme al Discord</a>
-    </div>
-  </section>
 </main>
 
-<footer>
-  <div class="ftop">
-    <div class="notes">
-      <img src="assets/logo-mark.webp" width="32" height="32" alt="NoLag Network">
-      <span>Scripts y hosting para FiveM</span>
-      <span>Soporte en Discord</span>
-    </div>
-    <a href="#top">Volver arriba</a>
+<footer class="foot">
+  <div class="l">
+    <span class="ping" aria-live="polite"><span class="dot" id="dot"></span>Ping a la red: <b id="ms">— ms</b><button type="button" id="again">Medir</button></span>
+    <span>Soporte 24/7 en Discord</span>
   </div>
-  <a class="contact d" href="https://discord.gg/bMQyKNQhde" target="_blank" rel="noopener">discord.gg/<br>bMQyKNQhde</a>
-  <div class="meta">
-    <nav aria-label="Pie"><a href="https://store.nolagnetwork.net/">Tienda</a><a href="https://hosting.nolagnetwork.net/">Hosting</a></nav>
-    <span>Imágenes: NoLag Network</span>
+  <div class="r">
+    <a href="https://store.nolagnetwork.net/">Tienda</a>
+    <a href="https://hosting.nolagnetwork.net/">Hosting</a>
     <span>© <span id="y">2026</span> NoLag Network</span>
   </div>
 </footer>
 
 <script>
 (() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.getElementById('y').textContent = new Date().getFullYear();
-
-  // Scroll-driven: hero reel position and showcase stage
-  const hero = document.querySelector('.hero'), reel = document.getElementById('reel');
-  const show = document.querySelector('.show');
-  const n = reel.children.length - 1;
-  const prog = el => { const r = el.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); };
-  let ticking = false;
-  const update = () => {
-    ticking = false;
-    const p = prog(hero);
-    reel.style.setProperty('--i', reduce ? Math.round(p * n) : (p * n).toFixed(3));
-    const s = prog(show);
-    show.dataset.stage = s < .34 ? 0 : s < .67 ? 1 : 2;
-  };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  addEventListener('resize', update);
-  update();
-
-  // Entrances, once per element
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 });
-  document.querySelectorAll('[data-rise]').forEach(el => io.observe(el));
-
-  // Live thing: the visitor's real round-trip time to the NoLag network
-  const out = document.getElementById('ms'), btn = document.getElementById('again');
+  // Real round-trip time from the visitor to the NoLag network.
+  const out = document.getElementById('ms'), dot = document.getElementById('dot'), btn = document.getElementById('again');
   const once = async () => { const t = performance.now(); await fetch('https://hosting.nolagnetwork.net/favicon.ico?t=' + Date.now(), { mode: 'no-cors', cache: 'no-store' }); return performance.now() - t; };
   const measure = async () => {
     btn.disabled = true; out.textContent = '… ms';
     try {
       await once(); // first hit pays DNS + TLS; discard it
-      const best = Math.min(await once(), await once(), await once());
-      out.textContent = Math.round(best) + ' ms';
+      const ms = Math.round(Math.min(await once(), await once(), await once()));
+      out.textContent = ms + ' ms';
+      const c = ms < 80 ? '#22c55e' : ms < 160 ? '#eab308' : '#ff3b50';
+      dot.style.background = c; dot.style.boxShadow = '0 0 10px ' + c;
     } catch { out.textContent = 'sin conexión'; }
     btn.disabled = false;
   };
